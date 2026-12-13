@@ -1,0 +1,87 @@
+﻿<UserControl x:Class="WMS.View.CountProduct"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WMS.View"
+        mc:Ignorable="d"      
+        DataContext="{Binding Source={StaticResource Locator},Path=CountProduct}">
+    <Grid Background="#FFFFFF">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#212529" Padding="12" >
+            <TextBlock Text="盘点登记" FontSize="18" Foreground="White"/>
+        </Border>
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <GroupBox Grid.Row="0" Margin="0 0 0 10" BorderThickness="0">
+                <GroupBox.Header>
+                    <TextBlock FontSize="18" Text="盘点单据" Foreground="White" Margin="5 1.5 0 1.5"/>
+                </GroupBox.Header>
+                <StackPanel Orientation="Horizontal" Margin="8">
+                    <StackPanel Orientation="Vertical" Margin="5">
+                        <TextBlock  Text="盘点单号" FontSize="18" Margin="0 0 0 5"  TextAlignment="Justify"/>
+                        <TextBox Width="120" FontSize="18" Text="{Binding CountNo,UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Vertical" Margin="5">
+                        <TextBlock  Text="商品名称" FontSize="18" Margin="0 0 0 5"  TextAlignment="Justify"/>
+                        <TextBox Width="120" FontSize="18" Text="{Binding ProductName,UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Vertical" Margin="5">
+                        <TextBlock  Text="账面库存" FontSize="18" Margin="0 0 0 5"  TextAlignment="Justify"/>
+                        <TextBox Width="120" FontSize="18" IsReadOnly="True" IsReadOnlyCaretVisible="False" Text="{Binding BookQty,UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Vertical" Margin="5">
+                        <TextBlock  Text="实际数量" FontSize="18" Margin="0 0 0 5"  TextAlignment="Justify"/>
+                        <TextBox Width="120" FontSize="18" Text="{Binding CountQty,UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Vertical" Margin="5">
+                        <TextBlock  Text="清点人" FontSize="18" Margin="0 0 0 5"  TextAlignment="Justify"/>
+                        <TextBox Width="120" FontSize="18" Text="{Binding Handler,UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Vertical" Margin="5">
+                        <TextBlock  Text="见证人" FontSize="18" Margin="0 0 0 5"  TextAlignment="Justify"/>
+                        <TextBox Width="120" FontSize="18" Text="{Binding Witness,UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Vertical" Margin="5">
+                        <TextBlock  Text="备注" FontSize="18" Margin="0 0 0 5"  TextAlignment="Justify"/>
+                        <TextBox Width="120" FontSize="18" Text="{Binding Remark,UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="5">
+                        <Button Content="提交盘点" FontSize="18" Margin="5 0 10 0" Width="100" Background="#ffc107" Foreground="#212529" Command="{Binding CountProductCommit}"/>
+                        <Button Content="清空" FontSize="18" Width="100" Background="#ffc107" Foreground="#212529" Command="{Binding CountProductClear}"/>
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+            <GroupBox Grid.Row="1">
+                <GroupBox.Header>
+                    <TextBlock Text="盘点记录" FontSize="18" Foreground="White" Margin="5 1.5 0 1.5" />
+                </GroupBox.Header>
+                <DataGrid  AutoGenerateColumns="False" CanUserAddRows="False" ItemsSource="{Binding CountRecordList}" FontSize="16" IsReadOnly="True" >
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="FontSize" Value="16" />
+                            <Setter Property="Height" Value="35"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="盘点单号" Binding="{Binding CountNo}" />
+                        <DataGridTextColumn Header="商品名称" Binding="{Binding ProductName}" />
+                        <DataGridTextColumn Header="账面库存" Binding="{Binding BookQuantity}"/>
+                        <DataGridTextColumn Header="实际库存" Binding="{Binding RealQuantity}"/>
+                        <DataGridTextColumn Header="库存差异" Binding="{Binding DiffQuantity}"/>
+                        <DataGridTextColumn Header="盘点人"   Binding="{Binding HandlerName}"/>
+                        <DataGridTextColumn Header="见证人"   Binding="{Binding WitnessName}"/>
+                        <DataGridTextColumn Header="盘点时间" Binding="{Binding CountTime,StringFormat='yyyy-MM-dd HH:mm'}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,47 @@
+﻿<mah:MetroWindow  xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"  x:Class="WMS.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WMS"
+        mc:Ignorable="d"
+        Title="仓库管理系统 WMS 1.0"
+        Height="450" 
+        Width="800"
+        WindowState="Maximized"
+        WindowTitleBrush="#212529"
+        DataContext="{Binding Source={StaticResource Locator},Path=Main}"
+        >
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <!--<Border Grid.Column="0" Background="#212529" >-->
+        <Border Grid.Column="0" Background="#212529" BorderThickness="0 0 1 0">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="10" ShadowDepth="0" Color="Black" Opacity="0.5"/>
+            </Border.Effect>
+            <Grid ShowGridLines="True">
+                <StackPanel Orientation="Vertical">
+                    <StackPanel.Effect>
+                        <DropShadowEffect BlurRadius="10" ShadowDepth="0" Color="Black" Opacity="0"/>
+                    </StackPanel.Effect>
+                    <RadioButton x:Name="页面1" Style="{DynamicResource RadioButtonMenuStyle}"  FontSize="18" Tag="&#xf494;" Content="仓库管理系统" Width="200" Height="50" Command="{Binding NavCommand}" CommandParameter="{Binding Name,RelativeSource={RelativeSource Self}}"/>
+                    <RadioButton x:Name="页面2" Style="{DynamicResource RadioButtonMenuStyle}"  FontSize="18" Tag="&#xf468;" Content="商品管理" Width="200" Height="50" Command="{Binding NavCommand}" CommandParameter="{Binding Name,RelativeSource={RelativeSource Self}}"/>
+                    <RadioButton x:Name="页面3" Style="{DynamicResource RadioButtonMenuStyle}"  FontSize="18" Tag="&#xf063;" Content="入库管理" Width="200" Height="50" Command="{Binding NavCommand}" CommandParameter="{Binding Name,RelativeSource={RelativeSource Self}}"/>
+                    <RadioButton x:Name="页面4" Style="{DynamicResource RadioButtonMenuStyle}"  FontSize="18" Tag="&#xf062;" Content="出库管理" Width="200" Height="50" Command="{Binding NavCommand}" CommandParameter="{Binding Name,RelativeSource={RelativeSource Self}}"/>
+                    <RadioButton x:Name="页面5" Style="{DynamicResource RadioButtonMenuStyle}"  FontSize="18" Tag="&#xf46c;" Content="商品计量" Width="200" Height="50" Command="{Binding NavCommand}" CommandParameter="{Binding Name,RelativeSource={RelativeSource Self}}"/>
+                    <RadioButton x:Name="页面6" Style="{DynamicResource RadioButtonMenuStyle}"  FontSize="18" Tag="&#xf007;" Content="个人中心" Width="200" Height="50" Command="{Binding NavCommand}" CommandParameter="{Binding Name,RelativeSource={RelativeSource Self}}"/>
+                </StackPanel>
+             
+
+            </Grid>
+        </Border>
+
+        <ContentControl  Grid.Column="1" Background="Azure"  Content="{Binding CurrentContent}"  HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+
+
+    </Grid>
+</mah:MetroWindow>

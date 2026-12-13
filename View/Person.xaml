@@ -1,0 +1,43 @@
+﻿<UserControl x:Class="WMS.View.Person"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:controls="http://metro.mahapps.com/winfx/xaml/controls"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WMS.View"
+        mc:Ignorable="d"
+        DataContext="{Binding Source={StaticResource Locator},Path=Person}">
+    <Grid Background="#F0F2F5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#212529" Padding="8">
+            <TextBlock Text="个人中心" FontSize="18" Foreground="White" VerticalAlignment="Center" Margin="10 0 0 0"/>
+        </Border>
+        <Grid Grid.Row="1" Margin="20" HorizontalAlignment="Center" VerticalAlignment="Top">
+            <Border Background="#FFFFFF" BorderThickness="1.5" Padding="40" Width="500" Margin="0 20 0 0">
+                <StackPanel>
+                    <TextBlock Text="修改个人信息" FontSize="24" FontWeight="Bold" Margin="0 0 0 20" Foreground="#212529"/>
+
+                    <TextBlock Text="登录账号" FontSize="16" Margin="0 0 0 5"/>
+                    <TextBox FontSize="18" Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Margin="0 0 0 15" 
+                             controls:TextBoxHelper.Watermark="请输入账号"
+                             controls:TextBoxHelper.ClearTextButton="True"/>
+
+                    <TextBlock Text="真实姓名" FontSize="16" Margin="0 0 0 5"/>
+                    <TextBox FontSize="18" Text="{Binding RealName, UpdateSourceTrigger=PropertyChanged}" Margin="0 0 0 15"
+                             controls:TextBoxHelper.Watermark="请输入真实姓名"
+                              controls:TextBoxHelper.ClearTextButton="True"/>
+
+                    <TextBlock Text="密码" FontSize="16" Margin="0 0 0 5"/>
+                    <TextBox FontSize="18" Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}" Margin="0 0 0 25"
+                             controls:TextBoxHelper.Watermark="请输入新密码"
+                              controls:TextBoxHelper.ClearTextButton="True"/>
+                    <Button Content="保存修改" FontSize="20" Height="45" Background="#00BFFF" Foreground="white" 
+                            Command="{Binding SaveCommand}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

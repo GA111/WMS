@@ -1,0 +1,31 @@
+## Visual Studio / .NET 编译产物
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+## NuGet 包（用 packages.config 恢复，不需要提交包本身）
+packages/
+!packages/repositories.config
+
+## 编译输出
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]uild/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.log
+
+## 其他
+*.tmp
+*.bak
+Thumbs.db
+Desktop.ini

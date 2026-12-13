@@ -1,0 +1,39 @@
+<Application x:Class="WMS.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:WMS" StartupUri="View/LoginWindow.xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" d1p1:Ignorable="d" xmlns:d1p1="http://schemas.openxmlformats.org/markup-compatibility/2006">
+  <Application.Resources>
+    <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- MahApps.Metro resource dictionarie-->
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Themes/Light.Blue.xaml" />
+                <ResourceDictionary Source="Resources/RadioButtonMenuDictionary.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- FontAwesome 6.4.0 字体图标 -->
+            <FontFamily x:Key="FaSolid">pack://application:,,,/WMS;component/Fonts/#Font Awesome 6 Free Solid</FontFamily>
+            <FontFamily x:Key="FaRegular">pack://application:,,,/WMS;component/Fonts/#Font Awesome 6 Free Regular</FontFamily>
+            <FontFamily x:Key="FaBrands">pack://application:,,,/WMS;component/Fonts/#Font Awesome 6 Brands</FontFamily>
+
+            <!-- FontAwesome 6.4.0 字体图标：TextBlock FontFamily 绑定资源，即属性写 Unicode 码点，如&#x+矢量码 -->
+            <Style x:Key="FaIcon" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource FaSolid}" />
+                <Setter Property="FontSize" Value="18" />
+            </Style>
+            <Style x:Key="FaIconRegular" TargetType="TextBlock" BasedOn="{StaticResource FaIcon}">
+                <Setter Property="FontFamily" Value="{StaticResource FaRegular}" />
+            </Style>
+            <Style x:Key="FaIconBrands" TargetType="TextBlock" BasedOn="{StaticResource FaIcon}">
+                <Setter Property="FontFamily" Value="{StaticResource FaBrands}" />
+            </Style>
+
+            <!-- 鸿蒙字体 HarmonyOS Sans SC-->
+            <FontFamily x:Key="AppFontFamily">/Fonts/#HarmonyOS_Sans</FontFamily>
+            <Style TargetType="{x:Type Window}">
+                <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}"/>
+            </Style>
+
+
+            <vm:ViewModelLocator x:Key="Locator" d:IsDataSource="True" xmlns:vm="clr-namespace:WMS.ViewModel" />
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>
