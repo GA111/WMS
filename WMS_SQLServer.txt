@@ -1,0 +1,92 @@
+-- 用户表
+CREATE TABLE [UserInfo] (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    username NVARCHAR(50) NOT NULL UNIQUE,
+    password NVARCHAR(100) NOT NULL,
+    real_name NVARCHAR(20),
+    status TINYINT DEFAULT 1, -- 0禁用 1正常
+    role NVARCHAR(20),
+    create_time DATETIME DEFAULT GETDATE()
+);
+
+-- 商品表
+CREATE TABLE [Product] (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    product_no NVARCHAR(50) NOT NULL UNIQUE,
+    product_name NVARCHAR(100) NOT NULL,
+    category NVARCHAR(50),
+    quantity DECIMAL(10,2) DEFAULT 0,
+    place NVARCHAR(50),
+    create_time DATETIME DEFAULT GETDATE()
+);
+
+-- 入库主表（单据头）
+CREATE TABLE [PutRecord] (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    put_no NVARCHAR(50) NOT NULL UNIQUE,
+    handler INT,
+    supplier NVARCHAR(100),
+    witness INT,
+    remark NVARCHAR(200),
+    put_time DATETIME DEFAULT GETDATE(),
+    CONSTRAINT FK_PutRecord_Handler FOREIGN KEY (handler) REFERENCES [UserInfo](id),
+    CONSTRAINT FK_PutRecord_Witness FOREIGN KEY (witness) REFERENCES [UserInfo](id)
+);
+
+-- 入库明细
+CREATE TABLE [PutRecordItem] (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    put_id INT NOT NULL,
+    product_id INT NOT NULL,
+    put_quantity DECIMAL(10,2) NOT NULL,
+    CONSTRAINT FK_PutItem_Put FOREIGN KEY (put_id) REFERENCES [PutRecord](id),
+    CONSTRAINT FK_PutItem_Product FOREIGN KEY (product_id) REFERENCES [Product](id)
+);
+
+-- 出库主表
+CREATE TABLE [OutRecord] (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    out_no NVARCHAR(50) NOT NULL UNIQUE,
+    handler INT,
+    receiver NVARCHAR(100),
+    witness INT,
+    purpose NVARCHAR(100),
+    remark NVARCHAR(200),
+    out_time DATETIME DEFAULT GETDATE(),
+    CONSTRAINT FK_OutRecord_Handler FOREIGN KEY (handler) REFERENCES [UserInfo](id),
+    CONSTRAINT FK_OutRecord_Witness FOREIGN KEY (witness) REFERENCES [UserInfo](id)
+);
+
+-- 出库明细
+CREATE TABLE [OutRecordItem] (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    out_id INT NOT NULL,
+    product_id INT NOT NULL,
+    out_quantity DECIMAL(10,2) NOT NULL,
+    CONSTRAINT FK_OutItem_Out FOREIGN KEY (out_id) REFERENCES [OutRecord](id),
+    CONSTRAINT FK_OutItem_Product FOREIGN KEY (product_id) REFERENCES [Product](id)
+);
+
+-- 盘点主表
+CREATE TABLE [CheckRecord] (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    check_no NVARCHAR(50) NOT NULL UNIQUE,
+    handler INT,
+    witness INT,
+    remark NVARCHAR(200),
+    handle_time DATETIME DEFAULT GETDATE(),
+    CONSTRAINT FK_CheckRecord_Handler FOREIGN KEY (handler) REFERENCES [UserInfo](id),
+    CONSTRAINT FK_CheckRecord_Witness FOREIGN KEY (witness) REFERENCES [UserInfo](id)
+);
+
+-- 盘点明细
+CREATE TABLE [CheckRecordItem] (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    check_id INT NOT NULL,
+    product_id INT NOT NULL,
+    book_qty DECIMAL(10,2) NOT NULL,
+    real_qty DECIMAL(10,2) NOT NULL,
+    diff_qty DECIMAL(10,2) NOT NULL,
+    CONSTRAINT FK_CheckItem_Check FOREIGN KEY (check_id) REFERENCES [CheckRecord](id),
+    CONSTRAINT FK_CheckItem_Product FOREIGN KEY (product_id) REFERENCES [Product](id)
+);
